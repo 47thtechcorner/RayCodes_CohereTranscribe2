@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word-by-Word Kinetic Subtitle Studio</title>
+  <style>
+    :root { --bg: #0b0e14; --card: #131822; --border: #232c3d; --text: #f8fafc; --muted: #94a3b8; --accent: #ffd400; --teal: #2dd4bf; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding: 32px; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 20px; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    h1 { font-size: 24px; font-weight: 800; }
+    .badge { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--teal); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .stage { background: #07090d; border: 1px solid var(--border); border-radius: 12px; padding: 28px; min-height: 120px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 14px; }
+    .kword { font-size: 20px; font-weight: 700; color: #64748b; padding: 4px 8px; border-radius: 6px; transition: color 0.1s, background 0.1s; cursor: pointer; }
+    .kword.active { color: #0b0e14; background: var(--accent); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    pre { background: #090c11; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 13px; color: #cbd5e1; overflow-x: auto; max-height: 280px; }
+    h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal); margin-bottom: 10px; }
+    audio { width: 100%; }
+    @media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>Word-by-Word Kinetic Subtitle Studio</h1>
+        <p style="color:var(--muted);font-size:14px;">Source: 2_kinetic_subtitle_studio.mp3 &bull; 10 ms Word Boundary Alignment</p>
+      </div>
+      <span class="badge">21 Timed Words &bull; Verbatim Sync</span>
+    </div>
+
+    <div class="card">
+      <h2>Live Audio-Synced Caption Stage</h2>
+      <audio id="player" controls src="../inputs/2_kinetic_subtitle_studio.mp3"></audio>
+      <div class="stage" id="stage">
+        <span class="kword" data-start="1.00" data-end="1.50">Yesterday</span>
+        <span class="kword" data-start="1.50" data-end="1.70">it</span>
+        <span class="kword" data-start="1.70" data-end="2.00">was,</span>
+        <span class="kword" data-start="2.00" data-end="2.20">uh,</span>
+        <span class="kword" data-start="2.20" data-end="2.70">35</span>
+        <span class="kword" data-start="2.70" data-end="3.00">degrees</span>
+        <span class="kword" data-start="3.00" data-end="3.10">in</span>
+        <span class="kword" data-start="3.10" data-end="3.80">Barcelona,</span>
+        <span class="kword" data-start="3.80" data-end="4.00">but</span>
+        <span class="kword" data-start="4.00" data-end="4.90">today</span>
+        <span class="kword" data-start="4.90" data-end="5.00">the</span>
+        <span class="kword" data-start="5.00" data-end="5.40">temperature</span>
+        <span class="kword" data-start="5.40" data-end="5.60">will</span>
+        <span class="kword" data-start="5.60" data-end="6.20">go</span>
+        <span class="kword" data-start="6.20" data-end="6.30">go</span>
+        <span class="kword" data-start="6.30" data-end="6.60">down</span>
+        <span class="kword" data-start="6.60" data-end="7.80">to</span>
+        <span class="kword" data-start="7.80" data-end="8.50">minus,</span>
+        <span class="kword" data-start="8.50" data-end="8.70">uh,</span>
+        <span class="kword" data-start="8.70" data-end="9.00">20</span>
+        <span class="kword" data-start="9.00" data-end="9.60">degrees.</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>SRT Export Preview</h2>
+        <pre>1
+00:00:01,000 --> 00:00:01,500
+Yesterday
+
+2
+00:00:01,500 --> 00:00:01,700
+it
+
+3
+00:00:01,700 --> 00:00:02,000
+was,
+
+4
+00:00:02,000 --> 00:00:02,200
+uh,</pre>
+      </div>
+      <div class="card">
+        <h2>ASS Karaoke Export Preview</h2>
+        <pre>Dialogue: 0,1.00,1.50,Default,,0,0,0,,{\k50}Yesterday
+Dialogue: 0,1.50,1.70,Default,,0,0,0,,{\k20}it
+Dialogue: 0,1.70,2.00,Default,,0,0,0,,{\k30}was,
+Dialogue: 0,2.00,2.20,Default,,0,0,0,,{\k20}uh,</pre>
+      </div>
+    </div>
+  </div>
+  <script>
+    const player = document.getElementById('player');
+    const words = Array.from(document.querySelectorAll('.kword'));
+    words.forEach(w => w.addEventListener('click', () => {
+      player.currentTime = parseFloat(w.dataset.start);
+      player.play();
+    }));
+    player.addEventListener('timeupdate', () => {
+      const t = player.currentTime;
+      words.forEach(w => {
+        const s = parseFloat(w.dataset.start), e = parseFloat(w.dataset.end);
+        w.classList.toggle('active', t >= s && t <= e);
+      });
+    });
+  </script>
+</body>
+</html>
+

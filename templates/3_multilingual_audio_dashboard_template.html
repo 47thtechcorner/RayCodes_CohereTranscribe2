@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multilingual Batch Audio Intelligence</title>
+  <style>
+    :root { --bg: #0d1017; --card: #151a24; --border: #252e40; --text: #f1f5f9; --muted: #94a3b8; --accent: #a78bfa; --emerald: #34d399; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding: 32px; line-height: 1.6; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    h1 { font-size: 24px; font-weight: 800; }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .kpi span { display: block; font-size: 13px; color: var(--muted); }
+    .kpi strong { font-size: 22px; color: var(--emerald); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .search { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: #090c11; color: var(--text); font-size: 14px; margin-bottom: 16px; }
+    .clip { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #10141d; }
+    .clip-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; flex-wrap: wrap; }
+    .lang-pill { background: rgba(167, 139, 250, 0.16); color: #ddd6fe; border: 1px solid var(--accent); padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    audio { width: 100%; margin-top: 10px; }
+    @media (max-width: 720px) { .kpi-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>Multilingual Batch Audio Intelligence</h1>
+        <p style="color:var(--muted);font-size:14px;">Batch Auto-Language Detection (`language=None`) &bull; 14-Language Engine</p>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><span>Clips Processed</span><strong>{{CLIP_COUNT}}</strong></div>
+      <div class="kpi"><span>Total Audio Duration</span><strong>{{TOTAL_DURATION}}s</strong></div>
+      <div class="kpi"><span>Batch Speed</span><strong>{{BATCH_SPEED}}</strong></div>
+    </div>
+
+    <div class="card">
+      <input id="filter" class="search" type="text" placeholder="Search transcripts or language..." />
+      <div id="clips">{{CLIP_CARDS}}</div>
+    </div>
+  </div>
+  <script>
+    const input = document.getElementById('filter');
+    input.addEventListener('input', () => {
+      const q = input.value.toLowerCase();
+      document.querySelectorAll('.clip').forEach(c => {
+        c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
+

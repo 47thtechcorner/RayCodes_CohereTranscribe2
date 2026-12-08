@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Retake &amp; Pause Detector</title>
+  <style>
+    :root { --bg: #0c0f14; --card: #141923; --border: #232b3a; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --warn: #f59e0b; --danger: #f43f5e; --ok: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding: 32px; line-height: 1.6; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .pills { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--muted); }
+    .pill strong { color: var(--text); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .card h2 { font-size: 16px; margin-bottom: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    audio { width: 100%; margin-bottom: 16px; }
+    .wave-bar-wrap { display: flex; align-items: flex-end; gap: 3px; height: 72px; padding: 10px; background: #090c10; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; }
+    .wbar { flex: 1; background: #334155; border-radius: 2px; min-height: 6px; transition: background 0.15s; }
+    .wbar.filler { background: var(--warn); }
+    .wbar.pause { background: var(--danger); }
+    .legend { display: flex; gap: 18px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+    .words { display: flex; flex-wrap: wrap; gap: 8px; }
+    .word { padding: 5px 10px; border-radius: 8px; background: #1c2331; border: 1px solid var(--border); font-size: 14px; cursor: pointer; }
+    .word.is-filler { background: rgba(245, 158, 11, 0.16); border-color: var(--warn); color: #fde68a; }
+    .word.is-repeat { background: rgba(244, 63, 94, 0.16); border-color: var(--danger); color: #fecdd3; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .tag { padding: 3px 8px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+    .tag-pause { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
+    .tag-filler { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .tag-repeat { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>YouTube Retake &amp; Pause Detector</h1>
+        <p style="color:var(--muted);font-size:14px;">Source: {{AUDIO_LABEL}} &bull; Mode: Verbatim + 10 ms Word Timestamps</p>
+      </div>
+      <div class="pills">
+        <span class="pill">Duration: <strong>{{DURATION_SEC}}s</strong></span>
+        <span class="pill">Pauses &gt;0.8s: <strong>{{PAUSE_COUNT}}</strong></span>
+        <span class="pill">Fillers &amp; Retakes: <strong>{{FLAG_COUNT}}</strong></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Audio Waveform &amp; Cut Markers</h2>
+      <audio id="player" controls src="{{AUDIO_SRC}}"></audio>
+      <div class="wave-bar-wrap">{{WAVEFORM_BARS}}</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#334155"></i>Clean Speech</span>
+        <span><i class="dot" style="background:var(--warn)"></i>Filler / Repeated Word</span>
+        <span><i class="dot" style="background:var(--danger)"></i>Long Pause (&gt;0.8s)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Interactive Word-Level Verbatim Transcript</h2>
+      <div class="words">{{WORD_CHIPS}}</div>
+    </div>
+
+    <div class="card">
+      <h2>Detected Edit Timeline</h2>
+      <table>
+        <thead><tr><th>Type</th><th>Start (s)</th><th>End (s)</th><th>Detail</th></tr></thead>
+        <tbody>{{CUT_ROWS}}</tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    const player = document.getElementById('player');
+    document.querySelectorAll('.word[data-start]').forEach(el => {
+      el.addEventListener('click', () => {
+        player.currentTime = parseFloat(el.dataset.start);
+        player.play();
+      });
+    });
+  </script>
+</body>
+</html>
+

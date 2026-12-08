@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word-by-Word Kinetic Subtitle Studio</title>
+  <style>
+    :root { --bg: #0b0e14; --card: #131822; --border: #232c3d; --text: #f8fafc; --muted: #94a3b8; --accent: #ffd400; --teal: #2dd4bf; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding: 32px; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 20px; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    h1 { font-size: 24px; font-weight: 800; }
+    .badge { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--teal); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .stage { background: #07090d; border: 1px solid var(--border); border-radius: 12px; padding: 28px; min-height: 120px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 14px; }
+    .kword { font-size: 20px; font-weight: 700; color: #64748b; padding: 4px 8px; border-radius: 6px; transition: color 0.1s, background 0.1s; cursor: pointer; }
+    .kword.active { color: #0b0e14; background: var(--accent); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    pre { background: #090c11; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 13px; color: #cbd5e1; overflow-x: auto; max-height: 280px; }
+    h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal); margin-bottom: 10px; }
+    audio { width: 100%; }
+    @media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>Word-by-Word Kinetic Subtitle Studio</h1>
+        <p style="color:var(--muted);font-size:14px;">Source: {{AUDIO_LABEL}} &bull; 10 ms Word Boundary Alignment</p>
+      </div>
+      <span class="badge">{{WORD_COUNT}} Timed Words</span>
+    </div>
+
+    <div class="card">
+      <h2>Live Audio-Synced Caption Stage</h2>
+      <audio id="player" controls src="{{AUDIO_SRC}}"></audio>
+      <div class="stage" id="stage">{{KINETIC_WORDS}}</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>SRT Export Preview</h2>
+        <pre>{{SRT_PREVIEW}}</pre>
+      </div>
+      <div class="card">
+        <h2>ASS Karaoke Export Preview</h2>
+        <pre>{{ASS_PREVIEW}}</pre>
+      </div>
+    </div>
+  </div>
+  <script>
+    const player = document.getElementById('player');
+    const words = Array.from(document.querySelectorAll('.kword'));
+    words.forEach(w => w.addEventListener('click', () => {
+      player.currentTime = parseFloat(w.dataset.start);
+      player.play();
+    }));
+    player.addEventListener('timeupdate', () => {
+      const t = player.currentTime;
+      words.forEach(w => {
+        const s = parseFloat(w.dataset.start), e = parseFloat(w.dataset.end);
+        w.classList.toggle('active', t >= s && t <= e);
+      });
+    });
+  </script>
+</body>
+</html>
+
